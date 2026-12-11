@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez les activités FUN SPACE et préparez votre session.">
+  <title>FUN SPACE — Choisissez votre activité</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="FUN SPACE, accueil">
+      <span class="brand-mark" aria-hidden="true">🚀</span>
+      <span>FUN <b>SPACE</b></span>
+    </a>
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#activites">Activités</a>
+      <a href="#simulation">Simulation</a>
+    </nav>
+  </header>
+
+  <main id="accueil">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">DES LOISIRS À PARTAGER</p>
+        <h1>Bienvenue sur<br><span>FUN SPACE !</span></h1>
+        <p class="hero-description">Découvrez nos activités et amusez-vous en équipe ou en solo.</p>
+        <a class="primary-link" href="#activites">Découvrir les activités <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-decoration" aria-hidden="true">
+        <div class="planet planet-one"></div>
+        <div class="planet planet-two"></div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+        <span class="rocket">🚀</span>
+      </div>
+    </section>
+
+    <section class="activities-section" id="activites">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">À VOUS DE CHOISIR</p>
+          <h2>Choisis ton jeu !</h2>
+        </div>
+        <p>Deux activités pour partager un bon moment.</p>
+      </div>
+
+      <div class="activity-grid">
+        <article class="activity-card">
+          <img class="activity-image" src="images/waterball.jpg" alt="Bulle gonflable Waterball sur un bassin en extérieur">
+          <div class="activity-content">
+            <span class="activity-tag">ACTIVITÉ</span>
+            <h3>Waterball</h3>
+            <p>Jouez en équipe et surmontez les obstacles.</p>
+            <a class="discover-link" href="#simulation" data-activity="Waterball">Découvrir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="activity-card">
+          <img class="activity-image" src="images/laser-range.jpg" alt="Cibles lumineuses dans une salle de Laser Range">
+          <div class="activity-content">
+            <span class="activity-tag">ACTIVITÉ</span>
+            <h3>Laser Range</h3>
+            <p>Visez et relevez des défis sur cibles interactives.</p>
+            <a class="discover-link" href="#simulation" data-activity="Laser Range">Découvrir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="simulation-section" id="simulation">
+      <div class="simulation-copy">
+        <p class="eyebrow">PERSONNALISE TA SESSION</p>
+        <h2>Prépare ta session !</h2>
+        <p>Choisis une activité, une durée et un créneau pour afficher ton récapitulatif.</p>
+        <div class="info-note"><span class="info-icon">i</span><span>Les horaires proposés sont des exemples. Aucune réservation n'est enregistrée.</span></div>
+      </div>
+
+      <div class="form-panel">
+        <form id="activity-form" novalidate>
+          <div class="form-field">
+            <label for="activity">Activité</label>
+            <select id="activity" name="activity" required>
+              <option value="">Choisir une activité</option>
+              <option value="Waterball">Waterball</option>
+              <option value="Laser Range">Laser Range</option>
+            </select>
+            <p id="activity-description" class="field-help">Sélectionnez une activité.</p>
+          </div>
+
+          <fieldset class="form-field">
+            <legend>Durée</legend>
+            <div class="duration-options">
+              <label class="duration-option"><input type="radio" name="duration" value="15 minutes"><span>15 min</span></label>
+              <label class="duration-option"><input type="radio" name="duration" value="30 minutes"><span>30 min</span></label>
+              <label class="duration-option"><input type="radio" name="duration" value="45 minutes"><span>45 min</span></label>
+            </div>
+          </fieldset>
+
+          <div class="form-field">
+            <label for="slot">Créneau</label>
+            <select id="slot" name="slot" required>
+              <option value="">Choisir un créneau</option>
+              <option value="10 h 00">10 h 00</option>
+              <option value="14 h 30">14 h 30</option>
+              <option value="16 h 00">16 h 00</option>
+            </select>
+          </div>
+
+          <p id="form-message" class="form-message" role="status" aria-live="polite">Complétez les trois choix pour continuer.</p>
+          <button class="submit-button" type="submit">Simuler ma session <span aria-hidden="true">→</span></button>
+        </form>
+
+        <section id="result" class="result-panel" aria-live="polite" hidden>
+          <div class="result-title"><span class="check-icon" aria-hidden="true">✓</span><div><p class="eyebrow">RÉCAPITULATIF</p><h3>Ta session est prête !</h3></div></div>
+          <dl class="summary-list">
+            <div><dt>Activité</dt><dd id="result-activity"></dd></div>
+            <div><dt>Durée</dt><dd id="result-duration"></dd></div>
+            <div><dt>Créneau</dt><dd id="result-slot"></dd></div>
+          </dl>
+          <p class="result-notice">Simulation fictive : aucune réservation n'est enregistrée.</p>
+          <button type="button" id="reset-button" class="reset-button">Modifier mes choix</button>
+        </section>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#accueil">FUN <b>SPACE</b></a>
+      <p>FUN SPACE · Activités et loisirs</p>
+      <a href="#accueil" class="back-top">Retour en haut ↑</a>
+    </footer>
+  </main>
+</body>
+</html>
